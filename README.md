@@ -63,3 +63,24 @@ def compute_final_grades(tqs):
         new_q = (q_grades[i-1] + 2 * tqs[i]) / 3
         q_grades.append(new_q)
     return q_grades
+# ===============================
+# MAIN PROGRAM
+# ===============================
+
+print("Enter all grades as PERCENT values (0-100).")
+
+# Collect all quarters 
+tqs = [input_quarter(i+1) for i in range(4)]
+
+# Compute final grades
+q1, q2, q3, q4 = compute_final_grades(tqs)
+
+# ===============================
+# OUTPUT
+# ===============================
+print("\n====== RESULTS ======")
+for i, q in enumerate([q1, q2, q3, q4], start=1):
+    print(f"Q{i}: {q:.2f}")
+
+print(f"\nFinal Grade: {q4:.2f}")
+print(f"Adjectival Equivalent: {adjectival(q4)}")
